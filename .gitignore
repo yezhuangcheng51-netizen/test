@@ -1,0 +1,74 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Node / frontend caches
+node_modules/
+dist/
+build/
+dist-electron/
+.vite/
+.electron/
+
+# Local environments and runtimes
+.venv/
+venv/
+env/
+**/02_src/runtime/
+**/wheelhouse/
+
+# Local data, databases, and generated processing artifacts
+**/03_data/
+**/03_data/raw/
+**/03_data/processed/
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+
+# Generated outputs and deliverables
+**/05_outputs/
+**/05_outputs/deliverables/
+**/05_outputs/models/
+**/05_outputs/figures/
+**/05_outputs/tables/
+
+# Generated test report artifacts. Keep direct human-readable report summaries only.
+**/04_tests/test_reports/**/*
+!**/04_tests/test_reports/.gitkeep
+!**/04_tests/test_reports/*.md
+!**/04_tests/test_reports/*.json
+!**/04_tests/test_reports/*.yml
+!**/04_tests/test_reports/*.yaml
+
+# Archives commonly containing large/generated files
+**/99_archive/
+
+# Binary packages and build artifacts
+*.exe
+*.dll
+*.zip
+*.7z
+*.rar
+*.asar
+*.pkg
+*.pdb
+*.whl
+*.log
+*.png
+*.jpg
+*.jpeg
+*.pdf
+
+# Local secrets
+.env
+.env.*
+*.key
+secrets.*
+
+# Project-specific accidental/generated files
+ShenlunKB.spec
+**/ShenlunKB.spec
+/python

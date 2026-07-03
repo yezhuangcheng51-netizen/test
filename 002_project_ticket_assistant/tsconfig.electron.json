@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "outDir": "dist-electron",
+    "rootDir": "02_src/app",
+    "types": ["node"],
+    "sourceMap": true
+  },
+  "include": [
+    "02_src/app/main/**/*.ts",
+    "02_src/app/shared/**/*.ts",
+    "02_src/app/automation/**/*.ts",
+    "02_src/app/harness/**/*.ts",
+    "02_src/app/mcp/**/*.ts"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "name": "ticket-purchase-assistant",
+  "version": "0.2.2",
+  "author": "CodexWorkspace",
+  "private": true,
+  "description": "Visual, human-in-the-loop ticket preparation assistant for Damai and Bilibili Membership Purchase.",
+  "main": "dist-electron/main/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"tsc -p tsconfig.electron.json --watch\" \"wait-on tcp:5173 file:dist-electron/main/index.js && electron .\"",
+    "build": "npm run clean && vite build && tsc -p tsconfig.electron.json && npm run build:preload",
+    "build:preload": "esbuild 02_src/app/preload/index.ts --bundle --platform=node --format=cjs --external:electron --outfile=dist-electron/preload/index.cjs",
+    "build:win": "npm run build && electron-builder --win nsis",
+    "clean": "node ./02_src/scripts/clean.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.preload.json --noEmit",
+    "test": "vitest run",
+    "verify:chrome-sandbox": "node ./02_src/scripts/verify-chrome-sandbox.mjs",
+    "mcp": "node dist-electron/mcp/entry.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "playwright-core": "1.61.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "zod": "4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "25.0.9",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "concurrently": "9.2.3",
+    "electron": "42.4.1",
+    "electron-builder": "26.15.3",
+    "typescript": "5.9.3",
+    "vite": "7.3.5",
+    "vitest": "4.1.9",
+    "wait-on": "9.0.4"
+  },
+  "overrides": {
+    "esbuild": "0.28.1"
+  },
+  "build": {
+    "appId": "cn.codexworkspace.ticketassistant",
+    "productName": "漫展购票辅助",
+    "electronDist": "node_modules/electron/dist",
+    "directories": {
+      "output": "05_outputs/deliverables",
+      "buildResources": "02_src/app/assets"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": true,
+    "win": {
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "ticket-purchase-assistant_${version}_setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "漫展购票辅助"
+    }
+  }
+}

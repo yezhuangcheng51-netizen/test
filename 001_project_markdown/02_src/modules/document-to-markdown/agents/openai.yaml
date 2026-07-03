@@ -1,0 +1,4 @@
+interface:
+  display_name: "Document to Markdown"
+  short_description: "Convert common documents and research PDFs to Markdown."
+  default_prompt: "Use $document-to-markdown to convert these documents into traceable Markdown outputs."

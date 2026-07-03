@@ -1,0 +1,28 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local environments and secrets
+.env
+.env.*
+*.key
+secrets.*
+
+# Local data and generated knowledge outputs
+03_data/raw/
+03_data/processed/*.sqlite3*
+03_data/processed/*.db*
+99_archive/*.sqlite3*
+99_archive/*.db*
+
+# Generated deliverables and packaging outputs
+05_outputs/deliverables/gui_build/
+05_outputs/deliverables/gui_dist/
+05_outputs/deliverables/installers/
+05_outputs/deliverables/人民日报申论知识库/
+
+# PyInstaller and local accidental files
+ShenlunKB.spec
+/python

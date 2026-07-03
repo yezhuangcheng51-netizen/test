@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "markitdown_python": "E:\\CodexWorkspace\\001_project_markdown\\02_src\\runtime\\markitdown-venv\\Scripts\\python.exe",
+  "magic_pdf": "D:\\Anaconda3\\Scripts\\magic-pdf.exe",
+  "mineru_config": "C:\\path\\to\\magic-pdf.json",
+  "yolo_config_dir": "C:\\path\\to\\runtime-config"
+}

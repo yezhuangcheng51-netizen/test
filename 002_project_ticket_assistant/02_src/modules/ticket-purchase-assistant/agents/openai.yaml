@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ticket Purchase Assistant"
+  short_description: "Prepare Damai and Bilibili convention ticket tasks safely."
+  default_prompt: "Use $ticket-purchase-assistant to validate and prepare this ticket task, stopping before order submission."

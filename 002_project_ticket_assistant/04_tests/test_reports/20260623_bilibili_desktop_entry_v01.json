@@ -1,0 +1,8 @@
+{
+  "expectedUrl": "https://show.bilibili.com/platform/home.html",
+  "finalUrl": "https://show.bilibili.com/platform/home.html",
+  "title": "bilibili会员购",
+  "httpStatus": 200,
+  "officialDomain": true,
+  "screenshotPath": "E:\\CodexWorkspace\\002_project_ticket_assistant\\04_tests\\test_reports\\20260623_bilibili_desktop_entry_v01.png"
+}

@@ -1,0 +1,39 @@
+{
+  "project_root": "E:/CodexWorkspace/003_project_shenlun_kb",
+  "database_path": "03_data/processed/shenlun_kb.sqlite3",
+  "raw_snapshot_dir": "03_data/raw/web_snapshots",
+  "processed_dir": "03_data/processed",
+  "obsidian_vault_dir": "05_outputs/deliverables/人民日报申论知识库",
+  "document_to_markdown_script": "E:/CodexWorkspace/001_project_markdown/02_src/modules/document-to-markdown/scripts/convert_documents.py",
+  "allowed_domains": [
+    "people.com.cn",
+    "paper.people.com.cn",
+    "opinion.people.com.cn",
+    "cpc.people.com.cn",
+    "politics.people.com.cn"
+  ],
+  "request_min_interval_seconds": 120,
+  "crawl_seed_urls": [
+    "https://www.people.com.cn/",
+    "https://cpc.people.com.cn/"
+  ],
+  "crawl_default_limit": 10,
+  "crawl_max_seed_pages": 3,
+  "llm": {
+    "provider": "deepseek",
+    "base_url": "https://api.deepseek.com",
+    "extract_model": "deepseek-v4-flash",
+    "compose_model": "deepseek-v4-pro",
+    "timeout_seconds": 60,
+    "max_retries": 2
+  },
+  "embedding": {
+    "provider": "dashscope",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "model": "text-embedding-v4",
+    "dimensions": 1024,
+    "batch_size": 10,
+    "timeout_seconds": 60,
+    "max_retries": 2
+  }
+}

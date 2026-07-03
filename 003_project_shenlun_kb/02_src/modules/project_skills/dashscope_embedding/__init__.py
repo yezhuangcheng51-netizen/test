@@ -1,0 +1,1 @@
+"""DashScope embedding project skill."""

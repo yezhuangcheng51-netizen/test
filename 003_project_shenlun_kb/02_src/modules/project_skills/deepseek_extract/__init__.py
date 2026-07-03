@@ -1,0 +1,1 @@
+"""DeepSeek extraction project skill."""

@@ -1,0 +1,21 @@
+{
+  "models-dir": "C:\\path\\to\\mineru-models\\models",
+  "layoutreader-model-dir": "C:\\path\\to\\mineru-models\\layoutreader",
+  "device-mode": "cpu",
+  "layout-config": {
+    "model": "doclayout_yolo"
+  },
+  "formula-config": {
+    "mfd_model": "yolo_v8_mfd",
+    "mfr_model": "unimernet_small",
+    "enable": true
+  },
+  "table-config": {
+    "model": "rapid_table",
+    "enable": true,
+    "max_time": 400,
+    "sub_model": "slanet_plus"
+  },
+  "llm-aided-config": null,
+  "latex-delimiter-config": null
+}
