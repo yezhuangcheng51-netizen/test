@@ -22,6 +22,7 @@ from project_skills.dashscope_embedding.skill import DashscopeEmbeddingSkill
 from project_skills.deepseek_extract.skill import DeepSeekExtractSkill
 from project_skills.feedback_evolve.skill import FeedbackEvolveSkill
 from project_skills.hybrid_search.skill import HybridSearchSkill
+from project_skills.markdown_convert_adapter.skill import MarkdownConvertAdapterSkill
 from project_skills.obsidian_export.skill import ObsidianExportSkill
 from project_skills.people_daily_discover.skill import PeopleDailyDiscoverSkill
 from project_skills.people_daily_ingest.skill import PeopleDailyIngestSkill
@@ -84,7 +85,9 @@ def _registry(store: MemoryStore, config: AppConfig) -> ToolRegistry:
     embedding = DashscopeEmbeddingSkill(store, router, config.embedding.model, config.embedding.dimensions)
     search = HybridSearchSkill(store, embedding, config.embedding.model)
     export = ObsidianExportSkill(store, config.obsidian_vault_dir)
+    markdown = MarkdownConvertAdapterSkill(store, config)
     registry = ToolRegistry()
+    registry.register("markdown-convert-adapter", markdown.run)
     registry.register("deepseek-extract", extraction.run)
     registry.register("dashscope-embedding", embedding.run)
     registry.register("hybrid-search-index", search.index_article)

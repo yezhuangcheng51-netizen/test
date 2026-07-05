@@ -9,6 +9,7 @@ __pycache__/
 .env.*
 *.key
 secrets.*
+!02_src/modules/shenlun_gui/secrets.py
 
 # Local data and generated knowledge outputs
 03_data/raw/

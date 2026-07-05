@@ -5,10 +5,10 @@ from __future__ import annotations
 import hashlib
 import re
 import time
-import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+from project_skills.people_daily_http import fetch_with_people_daily_http_fallback
 from shenlun_harness.config import AppConfig
 from shenlun_harness.policy import PolicyGuard
 from shenlun_harness.store import MemoryStore
@@ -110,9 +110,7 @@ class PeopleDailyIngestSkill:
         if wait > 0:
             time.sleep(wait)
         self._last_request_at = time.time()
-        request = urllib.request.Request(url, headers={"User-Agent": "shenlun-kb-personal-study/0.1"})
-        with urllib.request.urlopen(request, timeout=30) as response:
-            return response.read().decode("utf-8", errors="replace")
+        return fetch_with_people_daily_http_fallback(url, self.guard)
 
     def _write_snapshot(self, url: str, html: str) -> Path:
         self.config.raw_snapshot_dir.mkdir(parents=True, exist_ok=True)

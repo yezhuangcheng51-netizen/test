@@ -17,7 +17,10 @@ class MarkdownConvertAdapterSkill:
 
     def run(self, article_id: str, html_path: Path | None = None, output_root: Path | None = None) -> dict:
         if html_path is None:
-            raise ValueError("html_path is required for conversion.")
+            article = self.store.get_article(article_id)
+            if article.get("markdown"):
+                return {"converted": True, "source": "existing_article_markdown"}
+            raise ValueError("html_path is required when article markdown is empty.")
         output = output_root or (self.config.processed_dir / "markdown")
         output.mkdir(parents=True, exist_ok=True)
         script = self.config.document_to_markdown_script

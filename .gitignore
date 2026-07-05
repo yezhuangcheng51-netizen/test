@@ -67,6 +67,7 @@ env/
 .env.*
 *.key
 secrets.*
+!003_project_shenlun_kb/02_src/modules/shenlun_gui/secrets.py
 
 # Project-specific accidental/generated files
 ShenlunKB.spec

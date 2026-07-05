@@ -1,4 +1,5 @@
 import os
+import json
 import sys
 import tempfile
 import unittest
@@ -63,6 +64,36 @@ class PolicyAndStoreTests(unittest.TestCase):
             store.add_feedback(target_id=material_id, action="accept", reason="可用于治理主题")
             feedback = store.list_feedback()
             self.assertEqual(feedback[0]["action"], "accept")
+
+    def test_config_without_project_root_resolves_relative_to_config_file_project(self):
+        from shenlun_harness.config import AppConfig
+
+        with tempfile.TemporaryDirectory() as tmp:
+            project_root = Path(tmp) / "003_project_shenlun_kb"
+            config_path = project_root / "02_src" / "configs" / "default_config.json"
+            config_path.parent.mkdir(parents=True)
+            config_path.write_text(
+                json.dumps(
+                    {
+                        "database_path": "03_data/processed/shenlun_kb.sqlite3",
+                        "raw_snapshot_dir": "03_data/raw/web_snapshots",
+                        "processed_dir": "03_data/processed",
+                        "obsidian_vault_dir": "05_outputs/deliverables/人民日报申论知识库",
+                        "document_to_markdown_script": "../001_project_markdown/02_src/modules/document-to-markdown/scripts/convert_documents.py",
+                    },
+                    ensure_ascii=False,
+                ),
+                encoding="utf-8",
+            )
+
+            config = AppConfig.from_json(config_path)
+
+            self.assertEqual(config.project_root, project_root.resolve())
+            self.assertEqual(config.database_path, project_root / "03_data" / "processed" / "shenlun_kb.sqlite3")
+            self.assertEqual(
+                config.document_to_markdown_script,
+                (project_root / "../001_project_markdown/02_src/modules/document-to-markdown/scripts/convert_documents.py").resolve(),
+            )
 
 
 if __name__ == "__main__":

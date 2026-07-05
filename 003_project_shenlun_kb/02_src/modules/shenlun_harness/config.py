@@ -54,8 +54,14 @@ class AppConfig:
             raw_snapshot_dir=root / "03_data" / "raw" / "web_snapshots",
             processed_dir=root / "03_data" / "processed",
             obsidian_vault_dir=root / "05_outputs" / "deliverables" / "人民日报申论知识库",
-            document_to_markdown_script=Path(
-                "E:/CodexWorkspace/001_project_markdown/02_src/modules/document-to-markdown/scripts/convert_documents.py"
+            document_to_markdown_script=(
+                root.parent
+                / "001_project_markdown"
+                / "02_src"
+                / "modules"
+                / "document-to-markdown"
+                / "scripts"
+                / "convert_documents.py"
             ),
             allowed_domains=(
                 "people.com.cn",
@@ -72,12 +78,14 @@ class AppConfig:
 
     @classmethod
     def from_json(cls, path: Path) -> "AppConfig":
-        raw = json.loads(path.read_text(encoding="utf-8"))
-        root = Path(raw["project_root"]).resolve()
+        config_path = Path(path).expanduser().resolve()
+        raw = json.loads(config_path.read_text(encoding="utf-8"))
+        configured_root = raw.get("project_root")
+        root = Path(configured_root).expanduser().resolve() if configured_root else config_path.parents[2]
 
         def resolve(value: str) -> Path:
             candidate = Path(value)
-            return candidate if candidate.is_absolute() else root / candidate
+            return candidate.expanduser().resolve() if candidate.is_absolute() else (root / candidate).resolve()
 
         return cls(
             project_root=root,

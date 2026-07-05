@@ -185,7 +185,7 @@ class DiscoverSyncTests(unittest.TestCase):
 
             skill = PeopleDailyDiscoverSkill(store=store, config=config, today=date(2026, 7, 3))
 
-            with patch("project_skills.people_daily_discover.skill.urllib.request.urlopen", side_effect=fake_urlopen):
+            with patch("project_skills.people_daily_http.urllib.request.urlopen", side_effect=fake_urlopen):
                 result = skill.discover(limit=1, dry_run=True)
 
             self.assertEqual(calls, ["https://www.people.com.cn/", "http://www.people.com.cn/"])
@@ -194,6 +194,41 @@ class DiscoverSyncTests(unittest.TestCase):
                 [item["url"] for item in result["candidates"]],
                 ["http://politics.people.com.cn/n1/2026/0703/c461001-40752884.html"],
             )
+
+    def test_ingest_falls_back_to_http_for_people_daily_weak_https_certificate(self):
+        from project_skills.people_daily_ingest.skill import PeopleDailyIngestSkill
+        from shenlun_harness.store import MemoryStore
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = MemoryStore(Path(tmp) / "kb.sqlite3")
+            store.initialize()
+            config = self._config(tmp)
+            calls = []
+
+            def fake_urlopen(request, timeout=30):
+                url = request.full_url
+                calls.append(url)
+                if url == "https://www.people.com.cn/n1/2026/0703/c1-1.html":
+                    ssl_error = ssl.SSLCertVerificationError(
+                        "[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: EE certificate key too weak"
+                    )
+                    raise urllib.error.URLError(ssl_error)
+                return FakeHttpResponse(ARTICLE_HTML)
+
+            skill = PeopleDailyIngestSkill(store=store, config=config)
+
+            with patch("project_skills.people_daily_http.urllib.request.urlopen", side_effect=fake_urlopen):
+                result = skill.ingest_url("https://www.people.com.cn/n1/2026/0703/c1-1.html")
+
+            self.assertEqual(
+                calls,
+                [
+                    "https://www.people.com.cn/n1/2026/0703/c1-1.html",
+                    "http://www.people.com.cn/n1/2026/0703/c1-1.html",
+                ],
+            )
+            self.assertTrue(result["article_id"].startswith("art_"))
+            self.assertEqual(store.list_articles()[0]["title"], "基层治理测试文章")
 
     def test_discover_prioritizes_today_then_recent_previous_articles(self):
         from project_skills.people_daily_discover.skill import PeopleDailyDiscoverSkill

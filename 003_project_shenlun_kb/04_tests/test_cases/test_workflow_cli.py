@@ -2,6 +2,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import importlib.util
 from pathlib import Path
 
 
@@ -48,6 +49,23 @@ class WorkflowCliTests(unittest.TestCase):
         result = subprocess.run([sys.executable, str(script), "--help"], capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("人民日报申论知识库 Harness", result.stdout)
+
+    def test_cli_registry_includes_markdown_adapter_for_early_stages(self):
+        from shenlun_harness.config import AppConfig
+        from shenlun_harness.store import MemoryStore
+
+        script = ROOT / "02_src" / "scripts" / "shenlun.py"
+        spec = importlib.util.spec_from_file_location("shenlun_cli_registry_test", script)
+        module = importlib.util.module_from_spec(spec)
+        assert spec.loader is not None
+        spec.loader.exec_module(module)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            store = MemoryStore(Path(tmp) / "kb.sqlite3")
+            store.initialize()
+            registry = module._registry(store, AppConfig.default(project_root=Path(tmp)))
+
+        self.assertIn("markdown-convert-adapter", registry.names())
 
 
 if __name__ == "__main__":

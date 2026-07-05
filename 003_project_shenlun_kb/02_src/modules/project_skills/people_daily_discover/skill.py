@@ -4,12 +4,11 @@ from __future__ import annotations
 
 import re
 import time
-import urllib.error
-import urllib.request
 from datetime import date
 from html.parser import HTMLParser
 from urllib.parse import urldefrag, urljoin, urlparse
 
+from project_skills.people_daily_http import fetch_with_people_daily_http_fallback, should_fallback_to_http
 from shenlun_harness.config import AppConfig
 from shenlun_harness.policy import PolicyGuard, PolicyViolation
 from shenlun_harness.store import MemoryStore
@@ -131,32 +130,14 @@ class PeopleDailyDiscoverSkill:
         if wait > 0:
             time.sleep(wait)
         self._last_request_at = time.time()
-        return self._fetch_once_with_people_daily_http_fallback(url)
+        return fetch_with_people_daily_http_fallback(url, self.guard)
 
     def _fetch_once_with_people_daily_http_fallback(self, url: str) -> str:
-        request = urllib.request.Request(url, headers={"User-Agent": "shenlun-kb-personal-study/0.1"})
-        try:
-            with urllib.request.urlopen(request, timeout=30) as response:
-                return response.read().decode("utf-8", errors="replace")
-        except urllib.error.URLError as exc:
-            if not self._should_fallback_to_http(url, exc):
-                raise
-            fallback_url = urlparse(url)._replace(scheme="http").geturl()
-            self.guard.validate_url(fallback_url)
-            fallback_request = urllib.request.Request(
-                fallback_url,
-                headers={"User-Agent": "shenlun-kb-personal-study/0.1"},
-            )
-            with urllib.request.urlopen(fallback_request, timeout=30) as response:
-                return response.read().decode("utf-8", errors="replace")
+        return fetch_with_people_daily_http_fallback(url, self.guard)
 
     @staticmethod
-    def _should_fallback_to_http(url: str, exc: urllib.error.URLError) -> bool:
-        parsed = urlparse(url)
-        if parsed.scheme != "https":
-            return False
-        reason_text = str(getattr(exc, "reason", exc)).lower()
-        return "certificate verify failed" in reason_text and "ee certificate key too weak" in reason_text
+    def _should_fallback_to_http(url: str, exc) -> bool:
+        return should_fallback_to_http(url, exc)
 
     @staticmethod
     def _extract_links(html: str) -> list[str]:
